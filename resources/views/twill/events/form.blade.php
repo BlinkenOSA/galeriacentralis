@@ -91,7 +91,7 @@
 		@formField('input', [
 			'name' => 'start_time',
 			'label' => 'Start time',
-			'type' => 'time'
+			'note' => 'Optional. Use 24-hour time, e.g. 18:30.'
 		])
 
 		@formField('date_picker', [
@@ -104,7 +104,7 @@
 		@formField('input', [
 			'name' => 'end_time',
 			'label' => 'End time',
-			'type' => 'time'
+			'note' => 'Optional. Use 24-hour time, e.g. 20:00.'
 		])
 
 		@formField('browser', [
