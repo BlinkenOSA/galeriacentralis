@@ -1,11 +1,18 @@
 <?php
 
+$galleryCrops = [
+	'default' => [
+		['name' => 'free', 'ratio' => 0],
+		['name' => 'square', 'ratio' => 1],
+	],
+];
+
 return [
 	// Keep the existing Twill 2 database and /manage admin URLs.
 	'admin_app_path' => env('ADMIN_APP_PATH', 'manage'),
 	'default_crops' => [
 		'image' => ['default' => [['name' => 'free', 'ratio' => 0]]],
-		'images' => ['default' => [['name' => 'free', 'ratio' => 0]]],
+		'images' => $galleryCrops,
 		'logo' => ['default' => [['name' => 'free', 'ratio' => 0]]],
 	],
 	'blocks_table' => 'blocks',
@@ -30,14 +37,7 @@ return [
 					],
 				],
 			],
-			'images' => [
-				'default' => [
-					[
-						'name' => 'free',
-						'ratio' => 0,
-					],
-				],
-			],
+			'images' => $galleryCrops,
 			'logo' => [
 				'default' => [
 					[
