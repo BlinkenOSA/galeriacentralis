@@ -146,9 +146,6 @@
 		display: inline-block;
 	}
 	&--frontpage {
-		@media #{$large} {
-			background-color: color(white) !important;
-		}
 		.eventhead__onshow {
 			@media #{$large} {
 				background-color: color(white);
