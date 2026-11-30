@@ -7,15 +7,23 @@
 		// padding-right: $gutter;
 	}
 	&--show {
-		.gallery__items {
-			@media (min-width:#{map-get($breakpoints, 'content-width') * 100 / 85}) {
-				width: 130%;
-				margin-left: -30%;
+		$gallery-bleed: 30%;
+		$content-width: map-get($breakpoints, 'content-width');
+
+		@media (min-width:#{$content-width * 100 / 85}) {
+			.gallery__stage {
+				width: 100% + $gallery-bleed;
+				margin-left: -$gallery-bleed;
+			}
+			.gallery__arrow--previous {
+				// Express the bleed as a fraction of the widened stage.
+				$stage-bleed: 100% * $gallery-bleed / (100% + $gallery-bleed);
+				left: max(0.75rem, calc(0.75rem + #{$stage-bleed} - (100vw - #{$content-width}) / 2));
 			}
 		}
 	}
-	&__items {
-		height: 100%;
+	&__stage {
+		position: relative;
 		@media #{$medium-down} {
 			width: 100vw;
 			margin-left: -5vw;
@@ -25,12 +33,62 @@
 			@include left;
 			// height: 100%;
 		}
+	}
+	&__items {
+		height: 100%;
 		&--early {
 			.gallery__figure {
 				height: 0;
 				// position: absolute;
 				// top: 0;
 			}
+		}
+	}
+	&__arrow {
+		position: absolute;
+		top: 50%;
+		z-index: 1001;
+		transform: translateY(-50%);
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 5px solid color(black);
+		border-radius: 50%;
+		background-color: color(white);
+		color: color(black);
+		cursor: pointer;
+
+		&::before {
+			content: '';
+			display: block;
+			width: 0.6rem;
+			height: 0.6rem;
+			margin: auto;
+			border-top: 3px solid currentColor;
+			border-right: 3px solid currentColor;
+		}
+		&--previous {
+			left: 0.75rem;
+			&::before {
+				transform: translateX(0.1rem) rotate(-135deg);
+			}
+		}
+		&--next {
+			right: 0.75rem;
+			&::before {
+				transform: translateX(-0.1rem) rotate(45deg);
+			}
+		}
+		&:hover,
+		&:focus-visible {
+			background-color: color(black);
+			color: color(white);
+		}
+	}
+	@media (hover: hover) and (pointer: fine) {
+		&__stage:not(:hover):not(:focus-within) &__arrow {
+			opacity: 0;
+			pointer-events: none;
 		}
 	}
 	&__figure {

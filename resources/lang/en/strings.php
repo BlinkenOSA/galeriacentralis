@@ -35,5 +35,7 @@ return [
 	'search_placeholder' => 'Start typing...',
 	'search_length' => 'Sorry, search phrase is too short',
 	'about' => 'About us',
-	'impressum' => 'Impressum'
+	'impressum' => 'Impressum',
+	'gallery_previous' => 'Previous image',
+	'gallery_next' => 'Next image'
 ];

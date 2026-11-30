@@ -35,5 +35,7 @@ return [
 	'search_placeholder' => 'Kezdj el gépelni...',
 	'search_length' => 'A keresett kifejezés túl rövid',
 	'about' => 'Rólunk',
-	'impressum' => 'Impresszum'
+	'impressum' => 'Impresszum',
+	'gallery_previous' => 'Előző kép',
+	'gallery_next' => 'Következő kép'
 ];

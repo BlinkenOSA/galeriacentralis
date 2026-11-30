@@ -158,6 +158,15 @@ if ($('.gallery')) {
         gallery.caption.innerHTML = gallery.slides[gallery.slider.currentSlide].lastElementChild.innerHTML;
       }
       gallery.slider = new Siema(gallery.defaults);
+      const arrows = document.querySelectorAll('.gallery__arrow');
+      arrows.forEach(button => {
+        const direction = button.classList.contains('gallery__arrow--previous') ? -1 : 1;
+        button.addEventListener('click', () => {
+          const count = gallery.slides.length;
+          gallery.slider.goTo((gallery.slider.currentSlide + direction + count) % count);
+        });
+        button.hidden = false;
+      });
       for (let i = 0; i < gallery.navs.length; i++) {
         gallery.navs[i].addEventListener('click', e => {
           gallery.slider.goTo(i);
